@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-primary: #8B5CF6;
+  --color-secondary: #3B82F6;
+  --color-accent: #10B981;
+  --color-neon-purple: #A855F7;
+  --color-neon-blue: #2DD4BF;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-950 text-slate-50 font-sans antialiased;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl shadow-xl transition-all duration-300;
+  }
+  
+  .glass-card:hover {
+    @apply bg-white/15 border-white/30 transform -translate-y-1;
+  }
+  
+  .btn-gradient {
+    @apply px-6 py-3 rounded-lg font-semibold bg-gradient-to-r from-primary to-secondary hover:opacity-90 transition-all active:scale-95 text-white flex items-center justify-center gap-2;
+  }
+  
+  .neon-text {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-neon-purple to-neon-blue font-bold;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-950;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-white/20 rounded-full hover:bg-white/30;
+}
